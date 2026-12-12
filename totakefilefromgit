@@ -1,0 +1,22 @@
+To take file from gitrepo and add in local push back to our repo
+
+
+cd Uma-projects
+   67  ls
+   68  cd projects
+   69  ls
+   70  ls
+   71  cd Broadgame
+   72  git init .
+   73  git clone https://github.com/jaiswaladi246/Boardgame.git
+   74  ls
+   75  pwd
+   76  cd Boardgame
+   77  ls
+   78  git remote -v
+   79  git remote remove origin
+   80  git remote -v
+   81  git remote add origin https://github.com/uma123-hub/Broadgamebydevopsshack.git
+   82  git branch -M main
+   83  git push -u origin main
+   84  history
