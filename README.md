@@ -51,3 +51,30 @@ This web application displays lists of board games and their reviews. While anyo
   - username: bugs    |     password: bunny (user role)
   - username: daffy   |     password: duck  (manager role)
 5. You can also sign-up as a new user and customize your role to play with the application! 😊
+
+
+- job_name: 'blackbox'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]    # Look for a HTTP 200 response.
+
+    static_configs:
+      - targets:
+        - http://prometheus.io      # Target to probe with http.
+        - https://prometheus.io     # Target to probe with https.
+        - http://example.com:8080   # Target to probe with http on port 8080.
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115   # The blackbox exporter's real hostname:port.
+
+  - job_name: 'blackbox_exporter'     # collect blackbox exporter's operational metrics.
+
+    static_configs:
+      - targets: ['127.0.0.1:9115']
